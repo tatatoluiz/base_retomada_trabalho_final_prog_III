@@ -1,6 +1,6 @@
 @baseUrl = http://localhost:3000
 
-### Listar (espera 200)
+### Listar (espera 200) 
 GET {{baseUrl}}/api/musicas
 
 ### Adicionar uma parte à música de ID 7 (espera 201)
@@ -12,6 +12,17 @@ Content-Type: application/json
   "tag": "verso",
   "tempoEspera": 3000
 }
+
+### Adicionar uma parte à música de ID 7 (espera 201)
+POST {{baseUrl}}/api/musicas/7/partes
+Content-Type: application/json
+
+{
+  "letra": "Este é um trecho de teste só que maior, wow.",
+  "tag": "verso",
+  "tempoEspera": 3000
+}
+
 
 ### Consultar a música 2 e conferir a parte adicionada (espera 200)
 GET {{baseUrl}}/api/musicas/7
