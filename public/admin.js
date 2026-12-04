@@ -11,11 +11,6 @@
 // Os controles de escrita ficam desabilitados no HTML enquanto são tarefas.
 // Não basta habilitar um botão: integre a operação e trate sua resposta.
 
-function impedirEnvioPendente(evento) {
-  evento.preventDefault();
-  mostrarMensagem("estado-formulario", "Cadastro e edição ainda precisam ser integrados nas tarefas.");
-}
-
 function apresentarSelecao(evento) {
   let musica = evento.detail;
   document.getElementById("nome").value = musica ? musica.nome : "";
@@ -23,32 +18,57 @@ function apresentarSelecao(evento) {
   mostrarMensagem("estado-formulario", musica ? "Dados consultados. Edição e exclusão pendentes de integração." : "");
 }
 
-// TODO 1 — CADASTRO: criar salvarMusica(evento), bloquear envio padrão e duplo
-// envio, ler nome/artista com trim e validar vazios. Usar consultarApi com POST
-// /api/musicas, Content-Type application/json e JSON.stringify({nome, artista}).
-// Sucesso: HTTP 201 retorna {id,nome,artista:{id,nome},partes:[]}; partes vazias
-// são válidas. Limpar seleção/formulário, await carregarMusicas() e informar
-// o resultado. Falhas devem mostrar erro, preservar campos e nunca sucesso.
-// Substituir o listener impedirEnvioPendente e habilitar salvar-musica quando
-// a integração estiver pronta. A API e o DAO de apoio já estão disponíveis.
-async function salvarMusica(evento){
+let cadastroEmAndamento = false;
+
+async function salvarMusica(evento) {
   evento.preventDefault();
-  const nome=document.getElementById("nome").value.trim()
-  const artista=document.getElementById("artista").value.trim()
-  if(nome==""||artista==""){
-    return
+
+  if (cadastroEmAndamento) return;
+
+  const campoNome = document.getElementById("nome");
+  const campoArtista = document.getElementById("artista");
+  const botaoSalvar = document.getElementById("salvar-musica");
+  const nome = campoNome.value.trim();
+  const artista = campoArtista.value.trim();
+
+  if (!nome || !artista) {
+    mostrarMensagem("estado-formulario", "Informe o nome da música e o artista.", true);
+    return;
   }
-  try{
-  const musica= await consultarApi("/api/musicas",{
-  method: "POST",
-  headers: { "Content-Type": "application/json" },
-  body: JSON.stringify({ nome: `${nome}`, artista: `${artista}` })
-  })
-  limparSelecao()
-  atualizarCatalogo()
 
-  }catch (erro){
+  cadastroEmAndamento = true;
+  botaoSalvar.disabled = true;
+  campoNome.disabled = true;
+  campoArtista.disabled = true;
+  definirCatalogoOcupado(true);
 
+  try {
+    const musica = await consultarApi("/api/musicas", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ nome: nome, artista: artista })
+    });
+
+    limparSelecao();
+    const atualizouCatalogo = await carregarMusicas();
+    if (!atualizouCatalogo) {
+      mostrarMensagem(
+        "estado-formulario",
+        "Música cadastrada com ID " + musica.id + ", mas não foi possível atualizar o catálogo. Use Atualizar.",
+        true
+      );
+      return;
+    }
+
+    mostrarMensagem("estado-formulario", "Música cadastrada com ID " + musica.id + ".");
+  } catch (erro) {
+    mostrarMensagem("estado-formulario", erro.message, true);
+  } finally {
+    cadastroEmAndamento = false;
+    campoNome.disabled = false;
+    campoArtista.disabled = false;
+    definirCatalogoOcupado(false);
+    botaoSalvar.disabled = false;
   }
 }
 // TODO 2 — EDIÇÃO: aproveitar apresentarSelecao para guardar o ID em edição,
@@ -67,5 +87,7 @@ async function salvarMusica(evento){
 function excluirMusica(){
   
 }
-document.getElementById("formulario-musica").addEventListener("submit", impedirEnvioPendente);
+document.getElementById("salvar-musica").disabled = false;
+document.getElementById("salvar-musica").textContent = "Cadastrar";
+document.getElementById("formulario-musica").addEventListener("submit", salvarMusica);
 document.addEventListener("musica-selecionada", apresentarSelecao);

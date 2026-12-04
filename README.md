@@ -4,7 +4,7 @@
 **Professor:** Élder F. F. Bernardi
 **Tutor da atividade:** Prof. Leonardo Constantin  
 
-**Base de retomada opcional. Consulta e player prontos; as tarefas de integração estão em `public/admin.js`. Receber esta base não reduz a nota.**
+**Base de retomada opcional. Consulta, player e cadastro prontos; as tarefas restantes de integração estão em `public/admin.js`. Receber esta base não reduz a nota.**
 
 ## Preparar e executar
 
@@ -50,7 +50,7 @@ Conferir cadastro, consulta, edição e exclusão pela tela; entradas vazias; me
 
 ## Tarefas de integração
 
-Comece executando a consulta pronta. Em `public/admin.js`, complete TODO 1 (cadastro), TODO 2 (edição) e TODO 3 (exclusão). Use as funções e os IDs que já aparecem no arquivo. Para cada tarefa: faça uma operação, confira a resposta, consulte novamente e explique ao colega o que mudou. Os controles de escrita começam indisponíveis; habilite-os ao concluir a tarefa correspondente. O submit já é interceptado para não recarregar a página nem simular cadastro pronto.
+Comece executando a consulta pronta. O TODO 1 (cadastro) está integrado em `public/admin.js`; complete TODO 2 (edição) e TODO 3 (exclusão). Use as funções e os IDs que já aparecem no arquivo. Para cada tarefa: faça uma operação, confira a resposta, consulte novamente e explique ao colega o que mudou. Edição e exclusão começam indisponíveis; habilite cada ação ao concluir sua integração.
 
 A referência completa é material do professor. O roteiro e o enunciado serão fornecidos separadamente; esta pasta contém apenas a base de código.
 
