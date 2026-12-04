@@ -100,7 +100,7 @@ function prepararCadastro() {
   document.getElementById("nome").focus();
 }
 
-async function excluirMusica(evento) {
+async function excluirMusica() {
   if (salvamentoEmAndamento){
     return
   }
@@ -108,19 +108,35 @@ async function excluirMusica(evento) {
     if (idEmEdicao==null){
     return
   }
+  const idDeletado=idEmEdicao
   const confirmar=window.confirm("Tem certeza que deseja excluir essa música?")
   if(confirmar){
     try{
-      const resultado = await consultarApi(`/api/musicas/${idEmEdicao}`, {method:"DELETE"})
+      salvamentoEmAndamento = true;
+      definirCatalogoOcupado(true);
+      const resultado = await consultarApi(`/api/musicas/${idDeletado}`, {method:"DELETE"})
 
       limparSelecao()
-      await carregarMusicas()
+      
+    const atualizouCatalogo = await carregarMusicas();
+    if (!atualizouCatalogo) {
+      mostrarMensagem(
+        "estado-formulario",
+        "Música deletada com ID " + idDeletado
+          + ", mas não foi possível atualizar o catálogo. Use Atualizar.",
+        true
+      );
+      return;
+    }
       mostrarMensagem("estado-formulario",resultado.mensagem,false)
     }catch(erro){
       mostrarMensagem("estado-formulario",erro.message,true)
+    }finally{
+      salvamentoEmAndamento=false;
+      definirCatalogoOcupado(false)
     }
   }else{
-
+    mostrarMensagem("estado-formulario","Exclusão cancelada",false)
     return
   }
 
