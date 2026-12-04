@@ -4,7 +4,7 @@
 **Professor:** Élder F. F. Bernardi
 **Tutor da atividade:** Prof. Leonardo Constantin  
 
-**Base de retomada opcional. Consulta, player e cadastro prontos. A edição está integrada, mas depende da permissão de atualização no Supabase; a exclusão ainda precisa ser integrada em `public/admin.js`. Receber esta base não reduz a nota.**
+**Base de retomada opcional. Consulta, player, cadastro, edição e exclusão estão feitos. Receber esta base não reduz a nota.**
 
 ## Preparar e executar
 
@@ -55,7 +55,26 @@ Comece executando a consulta pronta. Os TODOs 1 (cadastro) e 2 (edição) estão
 A referência completa é material do professor. O roteiro e o enunciado serão fornecidos separadamente; esta pasta contém apenas a base de código.
 
 
+# Relatório do que foi feito:
+
+
+Cadastro, consulta, edição e exclusão estão funcionando. Ao tentar tocar uma música sem partes, o usuário recebe uma mensagem indicando que a música ainda não tem partes para reprodução. Após realizar operações envolvendo músicas ou artistas e reiniciar o Render, as mudanças ainda são percebidas, e artistas e músicas não voltam para o estado em que estavam antes dessas operações. 
 
 
 
-endereço do site: https://base-retomada-trabalho-final-prog-iii.onrender.com
+
+# Instalação do projeto: 
+
+Usando a base retomada, primeiramente, é preciso instalar o node, após, verificamos a versão do node, então, rodamos npm install. Realizando a verficação com git remote -v, percebemos que o projeto está no GitHub de um dos integrantes da dupla.
+
+Criamos um projeto Supabase, e rodamos schema.sql e seed.sql no sql editor do projeto. Verificamos, então, que as tabelas necessárias estão criadas e que a música "Encontro da turma" encontra-se na tabela musicas.
+
+Em seguida, criamos o arquivo .env, cópia de .env.example, e copiamos SUPABASE_URL e SUPABASE_SECRET_KEY para este arquivo.
+
+Rodamos npm start e o servidor é iniciado.
+
+No Render, criamos um novo projeto com Build Command = npm install e Start Command = npm start.
+
+Criamos as variáveis para SUPABASE_URL e SUPABASE_SECRET_KEY, colando os respectivos valores.
+
+Por fim, publicamos, e obtemos o endereço do site: https://base-retomada-trabalho-final-prog-iii.onrender.com
