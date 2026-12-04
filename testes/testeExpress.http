@@ -1,25 +1,45 @@
-###
-GET http://localhost:3000/
+@baseUrl = http://localhost:3000
 
-###
-GET http://www.google.com
+### Listar (espera 200)
+GET {{baseUrl}}/api/musicas
 
-###
-GET http://localhost:3000/api/musicas/1
-
-###
-GET http://localhost:3000/api/musicas/1/partes/1
-
-###
-GET http://localhost:3000/api/musicas/1
-
-###
-POST http://localhost:3000/api/musicas/2/partes HTTP/1.1
+### Adicionar uma parte à música de ID 7 (espera 201)
+POST {{baseUrl}}/api/musicas/7/partes
 Content-Type: application/json
-meu-header: vale1
 
 {
-    "letra": "Outra LETRA QUE EU ADICIONEI",
-    "tag": "minhaParte 2",
-    "tempoEspera": 3000
+  "letra": "Este é um trecho de teste.",
+  "tag": "verso",
+  "tempoEspera": 3000
 }
+
+### Consultar a música 2 e conferir a parte adicionada (espera 200)
+GET {{baseUrl}}/api/musicas/7
+
+### Cadastrar (espera 201)
+# @name criar
+POST {{baseUrl}}/api/musicas
+Content-Type: application/json
+
+{
+  "nome": "Música de teste",
+  "artista": "Artista de teste"
+}
+
+### Consultar a música criada (espera 200)
+GET {{baseUrl}}/api/musicas/{{criar.response.body.$.id}}
+
+### Editar (espera 200)
+PUT {{baseUrl}}/api/musicas/{{criar.response.body.$.id}}
+Content-Type: application/json
+
+{
+  "nome": "Música de teste editada",
+  "artista": "Artista de teste"
+}
+
+### Excluir (espera 200)
+DELETE {{baseUrl}}/api/musicas/{{criar.response.body.$.id}}
+
+### Confirmar que foi excluída (espera 404)
+GET {{baseUrl}}/api/musicas/{{criar.response.body.$.id}}
