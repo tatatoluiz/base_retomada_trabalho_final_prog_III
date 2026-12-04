@@ -26,7 +26,7 @@ function apresentarSelecao(evento) {
   botaoSalvar.disabled = false;
   document.getElementById("nova-musica").disabled = false;
   document.getElementById("nova-musica").textContent = "Nova música";
-  document.getElementById("excluir-musica").disabled = true;
+  document.getElementById("excluir-musica").disabled = false;
   mostrarMensagem("estado-formulario", musica ? "Dados carregados para edição. A exclusão ainda está pendente." : "");
 }
 
@@ -100,8 +100,34 @@ function prepararCadastro() {
   document.getElementById("nome").focus();
 }
 
-function excluirMusica() {
+async function excluirMusica(evento) {
+  if (salvamentoEmAndamento){
+    return
+  }
+  const musica=evento.detail
+  idEmEdicao = musica ? musica.id : null;
+    if (idEmEdicao==null){
+    return
+  }
+  const confirmar=window.confirm("Tem certeza que deseja excluir essa música?")
+  if(confirmar){
+    try{
+      const resultado = await consultarApi(`/api/musicas${idEmEdicao}`, {method:"DELETE"})
+
+      limparSelecao()
+      await carregarMusicas()
+      mostrarMensagem("estado-formulario",resultado.mensagem,false)
+    }catch(erro){
+      mostrarMensagem("estado-formulario",erro.message,true)
+    }
+  }else{
+
+    return
+  }
+
+  
 }
+document.getElementById("excluir-musica").addEventListener("click", excluirMusica);
 document.getElementById("salvar-musica").disabled = false;
 document.getElementById("salvar-musica").textContent = "Cadastrar";
 document.getElementById("titulo-formulario").textContent = "Cadastrar música";
