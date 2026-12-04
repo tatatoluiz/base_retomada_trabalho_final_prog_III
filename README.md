@@ -55,7 +55,7 @@ Comece executando a consulta pronta. Os TODOs 1 (cadastro) e 2 (edição) estão
 A referência completa é material do professor. O roteiro e o enunciado serão fornecidos separadamente; esta pasta contém apenas a base de código.
 
 
-Relatório do que foi feito:
+# Relatório do que foi feito:
 
 
 Cadastro, consulta, edição e exclusão estão funcionando. Ao tentar tocar uma música sem partes, o usuário recebe uma mensagem indicando que a música ainda não tem partes para reprodução. Após realizar operações envolvendo músicas ou artistas e reiniciar o Render, as mudanças ainda são percebidas, e artistas e músicas não voltam para o estado em que estavam antes dessas operações. 
@@ -63,7 +63,7 @@ Cadastro, consulta, edição e exclusão estão funcionando. Ao tentar tocar uma
 
 
 
-Instalação do projeto: 
+# Instalação do projeto: 
 
 Usando a base retomada, primeiramente, é preciso instalar o node, após, verificamos a versão do node, então, rodamos npm install. Realizando a verficação com git remote -v, percebemos que o projeto está no GitHub de um dos integrantes da dupla.
 
