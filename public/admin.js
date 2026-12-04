@@ -11,23 +11,36 @@
 // Os controles de escrita ficam desabilitados no HTML enquanto são tarefas.
 // Não basta habilitar um botão: integre a operação e trate sua resposta.
 
+let idEmEdicao = null;
+let salvamentoEmAndamento = false;
+
 function apresentarSelecao(evento) {
-  let musica = evento.detail;
+  const musica = evento.detail;
+  const botaoSalvar = document.getElementById("salvar-musica");
+
+  idEmEdicao = musica ? musica.id : null;
   document.getElementById("nome").value = musica ? musica.nome : "";
   document.getElementById("artista").value = musica ? musica.artista.nome : "";
-  mostrarMensagem("estado-formulario", musica ? "Dados consultados. Edição e exclusão pendentes de integração." : "");
+  document.getElementById("titulo-formulario").textContent = musica ? "Editar música" : "Cadastrar música";
+  botaoSalvar.textContent = musica ? "Salvar alterações" : "Cadastrar";
+  botaoSalvar.disabled = false;
+  document.getElementById("nova-musica").disabled = false;
+  document.getElementById("nova-musica").textContent = "Nova música";
+  document.getElementById("excluir-musica").disabled = true;
+  mostrarMensagem("estado-formulario", musica ? "Dados carregados para edição. A exclusão ainda está pendente." : "");
 }
-
-let cadastroEmAndamento = false;
 
 async function salvarMusica(evento) {
   evento.preventDefault();
 
-  if (cadastroEmAndamento) return;
+  if (salvamentoEmAndamento) return;
 
   const campoNome = document.getElementById("nome");
   const campoArtista = document.getElementById("artista");
   const botaoSalvar = document.getElementById("salvar-musica");
+  const botaoNova = document.getElementById("nova-musica");
+  const id = idEmEdicao;
+  const editando = id !== null;
   const nome = campoNome.value.trim();
   const artista = campoArtista.value.trim();
 
@@ -36,15 +49,17 @@ async function salvarMusica(evento) {
     return;
   }
 
-  cadastroEmAndamento = true;
+  salvamentoEmAndamento = true;
   botaoSalvar.disabled = true;
+  botaoNova.disabled = true;
   campoNome.disabled = true;
   campoArtista.disabled = true;
   definirCatalogoOcupado(true);
 
   try {
-    const musica = await consultarApi("/api/musicas", {
-      method: "POST",
+    const caminho = editando ? "/api/musicas/" + encodeURIComponent(id) : "/api/musicas";
+    const musica = await consultarApi(caminho, {
+      method: editando ? "PUT" : "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ nome: nome, artista: artista })
     });
@@ -54,40 +69,44 @@ async function salvarMusica(evento) {
     if (!atualizouCatalogo) {
       mostrarMensagem(
         "estado-formulario",
-        "Música cadastrada com ID " + musica.id + ", mas não foi possível atualizar o catálogo. Use Atualizar.",
+        "Música " + (editando ? "atualizada" : "cadastrada") + " com ID " + musica.id
+          + ", mas não foi possível atualizar o catálogo. Use Atualizar.",
         true
       );
       return;
     }
 
-    mostrarMensagem("estado-formulario", "Música cadastrada com ID " + musica.id + ".");
+    mostrarMensagem(
+      "estado-formulario",
+      "Música " + (editando ? "atualizada" : "cadastrada") + " com ID " + musica.id + "."
+    );
   } catch (erro) {
     mostrarMensagem("estado-formulario", erro.message, true);
   } finally {
-    cadastroEmAndamento = false;
+    salvamentoEmAndamento = false;
     campoNome.disabled = false;
     campoArtista.disabled = false;
     definirCatalogoOcupado(false);
     botaoSalvar.disabled = false;
+    botaoNova.disabled = false;
   }
 }
-// TODO 2 — EDIÇÃO: aproveitar apresentarSelecao para guardar o ID em edição,
-// preencher os campos e mudar título/botão. Em salvarMusica, selecionar PUT
-// /api/musicas/:id para uma música em edição, com o mesmo JSON. HTTP 200
-// retorna o detalhe atualizado. Criar prepararCadastro para limparSelecao(),
-// limpar campos e voltar ao modo POST; ligar e habilitar nova-musica.
-// Durante o envio, desabilitar controles e usar definirCatalogoOcupado(true).
-// Restaurar controles no finally; não perder os campos quando ocorrer falha.
 
-// TODO 3 — EXCLUSÃO: criar excluirMusica(), exigir seleção e window.confirm,
-// e enviar DELETE /api/musicas/:id somente após confirmar. HTTP 200 retorna
-// {mensagem,musica}. Limpar seleção/formulário, await carregarMusicas() e
-// mostrar resultado. Ligar excluir-musica e habilitá-lo apenas com seleção.
-// Cancelar a confirmação não altera dados. Tratar falhas e envio duplicado.
-function excluirMusica(){
-  
+function prepararCadastro() {
+  if (salvamentoEmAndamento) return;
+  limparSelecao();
+  document.getElementById("nome").value = "";
+  document.getElementById("artista").value = "";
+  document.getElementById("nome").focus();
+}
+
+function excluirMusica() {
 }
 document.getElementById("salvar-musica").disabled = false;
 document.getElementById("salvar-musica").textContent = "Cadastrar";
+document.getElementById("titulo-formulario").textContent = "Cadastrar música";
 document.getElementById("formulario-musica").addEventListener("submit", salvarMusica);
 document.addEventListener("musica-selecionada", apresentarSelecao);
+document.getElementById("nova-musica").addEventListener("click", prepararCadastro);
+document.getElementById("nova-musica").disabled = false;
+document.getElementById("nova-musica").textContent = "Nova música";

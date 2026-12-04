@@ -4,7 +4,7 @@
 **Professor:** Élder F. F. Bernardi
 **Tutor da atividade:** Prof. Leonardo Constantin  
 
-**Base de retomada opcional. Consulta, player e cadastro prontos; as tarefas restantes de integração estão em `public/admin.js`. Receber esta base não reduz a nota.**
+**Base de retomada opcional. Consulta, player e cadastro prontos. A edição está integrada, mas depende da permissão de atualização no Supabase; a exclusão ainda precisa ser integrada em `public/admin.js`. Receber esta base não reduz a nota.**
 
 ## Preparar e executar
 
@@ -50,7 +50,7 @@ Conferir cadastro, consulta, edição e exclusão pela tela; entradas vazias; me
 
 ## Tarefas de integração
 
-Comece executando a consulta pronta. O TODO 1 (cadastro) está integrado em `public/admin.js`; complete TODO 2 (edição) e TODO 3 (exclusão). Use as funções e os IDs que já aparecem no arquivo. Para cada tarefa: faça uma operação, confira a resposta, consulte novamente e explique ao colega o que mudou. Edição e exclusão começam indisponíveis; habilite cada ação ao concluir sua integração.
+Comece executando a consulta pronta. Os TODOs 1 (cadastro) e 2 (edição) estão integrados em `public/admin.js`; a edição também exige permissão de atualização no Supabase. Complete TODO 3 (exclusão). Use as funções e os IDs que já aparecem no arquivo. Para cada tarefa: faça uma operação, confira a resposta, consulte novamente e explique ao colega o que mudou. A exclusão começa indisponível; habilite-a ao concluir sua integração.
 
 A referência completa é material do professor. O roteiro e o enunciado serão fornecidos separadamente; esta pasta contém apenas a base de código.
 
