@@ -31,7 +31,26 @@ function apresentarSelecao(evento) {
 // o resultado. Falhas devem mostrar erro, preservar campos e nunca sucesso.
 // Substituir o listener impedirEnvioPendente e habilitar salvar-musica quando
 // a integração estiver pronta. A API e o DAO de apoio já estão disponíveis.
+async function salvarMusica(evento){
+  evento.preventDefault();
+  const nome=document.getElementById("nome").value.trim()
+  const artista=document.getElementById("artista").value.trim()
+  if(nome==""||artista==""){
+    return
+  }
+  try{
+  const musica= await consultarApi("/api/musicas",{
+  method: "POST",
+  headers: { "Content-Type": "application/json" },
+  body: JSON.stringify({ nome: `${nome}`, artista: `${artista}` })
+  })
+  limparSelecao()
+  atualizarCatalogo()
 
+  }catch (erro){
+
+  }
+}
 // TODO 2 — EDIÇÃO: aproveitar apresentarSelecao para guardar o ID em edição,
 // preencher os campos e mudar título/botão. Em salvarMusica, selecionar PUT
 // /api/musicas/:id para uma música em edição, com o mesmo JSON. HTTP 200
@@ -45,6 +64,8 @@ function apresentarSelecao(evento) {
 // {mensagem,musica}. Limpar seleção/formulário, await carregarMusicas() e
 // mostrar resultado. Ligar excluir-musica e habilitá-lo apenas com seleção.
 // Cancelar a confirmação não altera dados. Tratar falhas e envio duplicado.
-
+function excluirMusica(){
+  
+}
 document.getElementById("formulario-musica").addEventListener("submit", impedirEnvioPendente);
 document.addEventListener("musica-selecionada", apresentarSelecao);
