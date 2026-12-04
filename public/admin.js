@@ -31,7 +31,7 @@ function apresentarSelecao(evento) {
   botaoSalvar.disabled = false;
   document.getElementById("nova-musica").disabled = false;
   document.getElementById("nova-musica").textContent = "Nova música";
-  mostrarMensagem("estado-formulario", musica ? "Dados carregados para edição. A exclusão ainda está pendente." : "");
+  mostrarMensagem("estado-formulario", musica ? "Dados carregados para edição." : "");
 }
 
 async function salvarMusica(evento) {
