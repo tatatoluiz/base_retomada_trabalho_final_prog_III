@@ -53,3 +53,9 @@ Conferir cadastro, consulta, edição e exclusão pela tela; entradas vazias; me
 Comece executando a consulta pronta. Em `public/admin.js`, complete TODO 1 (cadastro), TODO 2 (edição) e TODO 3 (exclusão). Use as funções e os IDs que já aparecem no arquivo. Para cada tarefa: faça uma operação, confira a resposta, consulte novamente e explique ao colega o que mudou. Os controles de escrita começam indisponíveis; habilite-os ao concluir a tarefa correspondente. O submit já é interceptado para não recarregar a página nem simular cadastro pronto.
 
 A referência completa é material do professor. O roteiro e o enunciado serão fornecidos separadamente; esta pasta contém apenas a base de código.
+
+
+
+
+
+endereço do site: https://base-retomada-trabalho-final-prog-iii.onrender.com
