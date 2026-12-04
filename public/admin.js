@@ -112,7 +112,7 @@ async function excluirMusica(evento) {
   const confirmar=window.confirm("Tem certeza que deseja excluir essa música?")
   if(confirmar){
     try{
-      const resultado = await consultarApi(`/api/musicas${idEmEdicao}`, {method:"DELETE"})
+      const resultado = await consultarApi(`/api/musicas/${idEmEdicao}`, {method:"DELETE"})
 
       limparSelecao()
       await carregarMusicas()
