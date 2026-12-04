@@ -104,8 +104,7 @@ async function excluirMusica(evento) {
   if (salvamentoEmAndamento){
     return
   }
-  const musica=evento.detail
-  idEmEdicao = musica ? musica.id : null;
+
     if (idEmEdicao==null){
     return
   }
